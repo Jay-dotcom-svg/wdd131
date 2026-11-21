@@ -99,3 +99,17 @@ footer {
     list-style: none;
     flex-wrap: wrap;
 }
+
+@media screen and (min-width: 768px) {
+
+    header nav #menu-button {
+        display: none;
+    }
+
+    header nav ul#nav-menu {
+        display: flex;
+        flex-direction: row;
+        gap: 1rem;
+    }
+
+}
