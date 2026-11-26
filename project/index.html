@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="This is a website to explore basketball history, NBA stars, teams, and basic general rules.">
+    <meta name="author" content="Paul Olaniyi">
+    <title>Full Court | Basketball Guide</title>
+    <link rel="stylesheet" href="./styles/site.css">
+    <script src="./scripts/main.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <a class="logo" href="index.html">FULL COURT</a>
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="nba.html">NBA</a>
+            <a href="history-rules.html">History & Rules</a>
+        </nav>
+    </header>
+
+    <main id="main">
+  <section class="hero" aria-labelledby="welcome-heading">
+    <p>THE GAME. THE GREATS. THE STORY.</p>
+    <h1 id="welcome-heading">Welcome to Full Court</h1>
+
+    <img
+            src="images/court.jpg"
+            alt="Basketball court and analysis."
+            loading="lazy"
+            width="186"
+            height="148"
+        >
+    <p>
+      Basketball is a game of skill, teamwork, and quick decisions. Explore
+      the people who shaped it, the leagues and teams that bring it to life,
+      and the rules that make the game work.
+    </p>
+    <a class="button-link" href="history-rules.html">Explore the game</a>
+  </section>
+
+  <section aria-labelledby="explore-heading">
+    <h2 id="explore-heading">Explore basketball</h2>
+
+    <div class="card-grid">
+      <article class="card">
+        <h3>NBA stars and teams</h3>
+        <p>
+          Meet influential NBA players and learn about the teams connected
+          to their careers.
+        </p>
+        <a href="nba.html">Explore NBA stars</a>
+      </article>
+
+      <article class="card">
+        <h3>Basketball history</h3>
+        <p>
+          Follow basketball from its early beginnings to the international
+          game played around the world today.
+        </p>
+        <a href="history-rules.html#history">Explore the history</a>
+      </article>
+
+      <article class="card">
+        <h3>Rules of the game</h3>
+        <p>
+          Learn the basic scoring, court, and gameplay rules, including how
+          FIBA basketball is organized.
+        </p>
+        <a href="history-rules.html#rules">Learn the rules</a>
+      </article>
+    </div>
+  </section>
+
+
+  <section aria-labelledby="feedback-heading">
+    <h2 id="feedback-heading">What would you like to learn?</h2>
+    <p>Choose a topic to help guide your next visit to Full Court.</p>
+
+
+    <form id="topic-form">
+      <label for="topic">Choose a basketball topic</label>
+      <select id="topic" name="topic" required>
+        <option value="">Select a topic</option>
+        <option value="nba">NBA players and teams</option>
+        <option value="history">Basketball history</option>
+        <option value="rules">Basketball rules and FIBA</option>
+      </select>
+
+
+      <button type="submit">Save my choice</button>
+      <p id="topic-message" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+    <footer>
+        <p>Built for basketball fans and new learners.</p>
+        <a href="references.html">References</a>
+    </footer>
+</body>
+</html>

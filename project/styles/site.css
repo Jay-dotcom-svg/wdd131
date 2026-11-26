@@ -1,0 +1,120 @@
+:root {
+    --ink: #17202a;
+    --paper: #f7f3eb;
+    --orange: #df5b28;
+    --line: #d7cfc2;
+    --content-width: 68rem;
+}
+
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+.site-header,
+footer {
+    padding: 1rem;
+    background: var(--ink);
+    color: white;
+}
+
+.site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.logo {
+    color: white;
+    font-weight: 800;
+    text-decoration: none;
+}
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+nav a,
+footer a {
+    color: white;
+}
+main {
+    width: min(100% - 2rem, var(--content-width));
+    margin: 2rem auto;
+}
+h1,
+h2 {
+    line-height: 1.15;
+}
+h1 {
+    max-width: 15ch;
+    font-size: clamp(2.4rem, 7vw, 5rem);
+}
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+}
+.stars-feature img {
+    width: min(100%, 18rem);
+    height: auto;
+    border-radius: 0.5rem;
+}
+.stars-feature {
+    margin: 2rem 0;
+}
+.player-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 1rem;
+    border-radius: 0.5rem;
+}
+.player-card {
+    padding: 1rem;
+    border: 1px solid #d7cfc2;
+    border-radius: 0.75rem;
+    background: white;
+}
+.player-card button {
+    padding: 0.6rem 0.9rem;
+    border: 0;
+    border-radius: 0.4rem;
+    background: #df5b28;
+    color: white;
+    cursor: pointer;
+}
+.player-card button:focus-visible {
+    outline: 3px solid #17202a;
+    outline-offset: 3px;
+}
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+.skip-link {
+    position: absolute;
+    left: -9999px;
+}
+
+.skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+    padding: 0.75rem;
+    background: white;
+    color: var(--ink);
+}
+/* media query */
+@media (max-width: 40rem) {
+    .site-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
