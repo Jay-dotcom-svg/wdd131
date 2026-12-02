@@ -43,6 +43,43 @@ nav {
 nav a,
 footer a {
     color: white;
+    text-decoration: none;
+}
+a {
+    text-decoration: none;
+}
+main a {
+    color: var(--orange);
+    font-weight: 600;
+}
+main a:hover,
+main a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.2rem;
+}
+nav a {
+    display: inline-block;
+    padding: 0.45rem 0.75rem;
+    border-radius: 0.4rem;
+}
+nav a:hover,
+nav a:focus-visible {
+    background-color: var(--orange);
+    color: white;
+}
+
+.button-link {
+    display: inline-block;
+    padding: 0.7rem 1rem;
+    border-radius: 0.4rem;
+    background-color: var(--orange);
+    color: white;
+    font-weight: 700;
+}
+.button-link:hover,
+.button-link:focus-visible {
+    background-color: var(--ink);
+    text-decoration: none;
 }
 main {
     width: min(100% - 2rem, var(--content-width));
@@ -56,13 +93,52 @@ h1 {
     max-width: 15ch;
     font-size: clamp(2.4rem, 7vw, 5rem);
 }
+.card {
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background-color: white;
+}
 .card-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
     gap: 1rem;
 }
+#topic-form {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 32rem;
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background-color: white;
+}
+#topic-form select,
+#topic-form button {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 0.4rem;
+    font: inherit;
+}
+#topic-form button {
+    border: 0;
+    background-color: var(--orange);
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+#topic-form select:focus-visible,
+#topic-form button:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+}
+#topic-form button:hover {
+    background-color: var(--ink);
+}
 .stars-feature img {
-    width: min(100%, 18rem);
+    width: min(100%, 70rem);
     height: auto;
     border-radius: 0.5rem;
 }
@@ -94,6 +170,12 @@ h1 {
     outline: 3px solid #17202a;
     outline-offset: 3px;
 }
+.court-img {
+    width: min(100%, 60rem);
+    height: 500px;
+    margin: 1.5rem 0;
+    border-radius: 0.5rem;
+}
 img {
     display: block;
     max-width: 100%;
@@ -111,6 +193,12 @@ img {
     background: white;
     color: var(--ink);
 }
+footer a:hover,
+footer a:focus-visible {
+    color: var(--orange);
+    text-decoration: underline;
+}
+
 /* media query */
 @media (max-width: 40rem) {
     .site-header {

@@ -1,13 +1,21 @@
 const players = [
-  { name: "Michael Jordan", team: "Chicago Bulls", era: "90s Dominance" },
+  {
+    name: "Michael Jordan",
+    team: "Chicago Bulls",
+    era: "90s Dominance",
+    image: "./images/michael-jordan.jpg",
+    alt: "Michael Jordan playing for the Chicago Bulls",
+    width: 450,
+    height: 680,
+  },
   {
     name: "LeBron James",
     team: "Los Angeles Lakers",
     era: "Modern Era",
     image: "./images/lebron-james.jpg",
     alt: "LeBron James in a Los Angeles Lakers uniform",
-    width: 643,
-    height: 476,
+    width: 201,
+    height: 251,
   },
   {
     name: "Kobe Bryant",
@@ -15,16 +23,90 @@ const players = [
     era: "2000s Greats",
     image: "./images/kobe-bryant.jpg",
     alt: "Kobe Bryant in a Los Angeles Lakers uniform",
-    width: 738,
-    height: 414,
+    width: 425,
+    height: 470,
   },
-  { name: "Stephen Curry", team: "Golden State Warriors", era: "Modern Era" },
-  { name: "Shaquille O'Neal", team: "Orlando Magic", era: "90s/2000s Power" },
-  { name: "Larry Bird", team: "Boston Celtics", era: "80s Rivalries" },
-  { name: "Magic Johnson", team: "Los Angeles Lakers", era: "Showtime 80s" },
-  { name: "Tim Duncan", team: "San Antonio Spurs", era: "2000s Greats" },
-  { name: "Kevin Durant", team: "Houston Rockets", era: "Modern Era" },
-  { name: "Bill Russell", team: "Boston Celtics", era: "Classic Era" },
+  {
+    name: "Stephen Curry",
+    team: "Golden State Warriors",
+    era: "Modern Era",
+    image: "./images/steph-curry.jpg",
+    alt: "Stephen Curry playing for the Golden State Warriors",
+    width: 250,
+    height: 413,
+  },
+  {
+    name: "Shaquille O'Neal",
+    team: "Orlando Magic",
+    era: "90s/2000s Power",
+    image: "./images/shaq.jpg",
+    alt: "Shaquille O'Neal playing for the Orlando Magic",
+    width: 466,
+    height: 657,
+  },
+  {
+    name: "Larry Bird",
+    team: "Boston Celtics",
+    era: "80s Rivalries",
+    image: "./images/larry-bird.jpg",
+    alt: "Larry Bird playing for the Boston Celtics",
+    width: 201,
+    height: 251,
+  },
+  {
+    name: "Magic Johnson",
+    team: "Los Angeles Lakers",
+    era: "Showtime 80s",
+    image: "./images/magic-johnson.jpg",
+    alt: "Magic Johnson playing for the Los Angeles Lakers",
+    width: 448,
+    height: 684,
+  },
+  {
+    name: "Tim Duncan",
+    team: "San Antonio Spurs",
+    era: "2000s Greats",
+    image: "./images/duncan.jpg",
+    alt: "Tim Duncan playing for the San Antonio Spurs",
+    width: 368,
+    height: 543,
+  },
+  {
+    name: "Kevin Durant",
+    team: "Houston Rockets",
+    era: "Modern Era",
+    image: "./images/kevin-durant.jpg",
+    alt: "Kevin Durant playing for the Houston Rockets",
+    width: 378,
+    height: 529,
+  },
+  {
+    name: "Bill Russell",
+    team: "Boston Celtics",
+    era: "Classic Era",
+    image: "./images/russell.jpg",
+    alt: "Bill Russell posing in a Boston Celtics jersey",
+    width: 412,
+    height: 485,
+  },
+  {
+    name: "Nikola Jokić",
+    team: "Denver Nuggets",
+    era: "Modern Era",
+    image: "./images/nikola.jpg",
+    alt: "Nikola Jokić playing for the Nuggets",
+    width: 435,
+    height: 705,
+  },
+  {
+    name: "Giannis Antetokounmpo",
+    team: "Miami Heat",
+    era: "Modern Era",
+    image: "./images/giannis.jpg",
+    alt: "Giannis Antetokounmpo for the Miami Heat",
+    width: 399,
+    height: 501,
+  },
 ];
 
 const playerList = document.querySelector("#player-list");
@@ -32,17 +114,34 @@ const favoriteMessage = document.querySelector("#favorites-message");
 function getFavorites() {
   return JSON.parse(localStorage.getItem("basketball-favorites") ?? "[]");
 }
-function saveFavorite(playerName) {
+function saveFavorite(playerName, button) {
   const favorites = getFavorites();
 
   if (favorites.includes(playerName)) {
     favoriteMessage.textContent = `${playerName} is already in your favorites.`;
+    button.textContent = `Already saved`;
+    button.disabled = true;
     return;
   }
+
   favorites.push(playerName);
   localStorage.setItem("basketball-favorites", JSON.stringify(favorites));
+
+  button.textContent = `Saved`;
+  button.disabled = true;
   favoriteMessage.textContent = `${playerName} was added to your favorites.`;
 }
+if (playerList) {
+  renderPlayers();
+  playerList.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-player]");
+
+    if (button) {
+      saveFavorite(button.dataset.player, button);
+    }
+  });
+}
+
 const topicForm = document.querySelector("#topic-form");
 
 if (topicForm) {
@@ -106,3 +205,5 @@ if (playerList) {
     }
   });
 }
+
+
